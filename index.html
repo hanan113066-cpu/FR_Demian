@@ -110,7 +110,7 @@ header{padding:27px 2px 22px;border-bottom:1px solid rgba(221,231,239,.8);margin
 <div class="toast" id="toast"></div>
 <script>
 const KEY='abouna_damian_tasks_v1', MORNING_KEY='abouna_damian_morning_v1';
-const API_BASE='https://https://abouna-damian-api.hanan113066.workers.dev';
+const API_BASE='https://abouna-damian-api.hanan113066.workers.dev';
 const VAPID_PUBLIC_KEY='BA-iihdPW5SSUkwrkynYwE_E_TcQLZGC4xzpsgxr4mGO5gzIT7hSDZz4jrGaqRDuxqltw5U0Yi_eMHNxuOlhcvw';
 const apiReady=()=>!API_BASE.includes('YOUR-SUBDOMAIN') && !VAPID_PUBLIC_KEY.includes('PUT_YOUR');
 async function api(path, options={}){const r=await fetch(API_BASE+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data;try{data=await r.json()}catch{data={}}if(!r.ok)throw new Error(data.error||('API '+r.status));if(data.ok===false)throw new Error(data.error||'Cloud request failed');return data;}
