@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6558e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أبونا دميان">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>أبونا دميان | تنظيم مواعيدك</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--text:#202238;--muted:#73758b;--primary:#6558e8;--line:#e8e9f2;--green:#168765;--red:#cf405b;--shadow:0 12px 30px #29245c0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:820px;margin:auto;padding:env(safe-area-inset-top) 15px calc(30px + env(safe-area-inset-bottom))}
+header{padding:23px 3px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:47px;height:47px;border-radius:16px;background:linear-gradient(135deg,#5e52db,#a098ff);color:white;display:grid;place-items:center;font-size:25px}.brand h1{margin:0;font-size:25px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:7px}.iconbtn{border:1px solid var(--line);background:white;border-radius:13px;width:42px;height:42px;font-size:18px;color:var(--text)}
+.hero{background:linear-gradient(130deg,#5d51dd,#8c80f5);color:white;padding:22px;border-radius:24px;box-shadow:var(--shadow)}.hero small{opacity:.85}.hero h2{font-size:26px;margin:8px 0 5px}.hero p{margin:0;line-height:1.7;font-size:14px;opacity:.94}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 21px}.stat{background:white;border:1px solid var(--line);border-radius:16px;text-align:center;padding:12px 5px}.stat strong{font-size:22px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h3{margin:0;font-size:18px}.muted{font-size:12px;color:var(--muted)}
+.quickcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catbtn{border:1px solid var(--line);background:white;border-radius:18px;padding:15px 13px;text-align:right;display:flex;gap:11px;align-items:center;min-height:83px;color:var(--text);box-shadow:0 3px 12px #25225504}.caticon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#f0eeff;font-size:23px;flex-shrink:0}.catbtn strong{display:block;font-size:14px}.catbtn small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:3px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);padding:9px 13px;border-radius:12px}.tab.active{background:#eeecff;color:var(--primary);border-color:#d7d2ff;font-weight:700}
+.list{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:10px;background:white;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 3px 12px #25225504}.check{width:24px;height:24px;flex:0 0 24px;border:2px solid #d4d5e3;border-radius:8px;background:white;margin-top:2px;color:white}.task.done .check{background:var(--green);border-color:var(--green)}.taskbody{min-width:0;flex:1}.tasktitle{font-weight:750;font-size:15px;overflow-wrap:anywhere}.task.done .tasktitle{text-decoration:line-through;color:var(--muted)}.taskdesc{font-size:12px;color:var(--muted);line-height:1.7;margin-top:4px}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.pill{font-size:11px;padding:4px 7px;border-radius:8px;background:#f1f1f8;color:#64657a}.pill.today{background:#fff0d8;color:#8b5b00}.pill.late{background:#ffedf0;color:var(--red)}.actions{display:flex;gap:5px}.mini{border:0;background:transparent;color:#898aa1;font-size:17px;padding:2px 4px}
+.empty{padding:26px 16px;text-align:center;background:white;border:1px dashed #d7d8e8;border-radius:17px;color:var(--muted);line-height:1.8}.empty strong{display:block;color:var(--text)}
+.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:0;background:var(--primary);color:white;padding:14px 22px;border-radius:17px;font-weight:750;white-space:nowrap;box-shadow:0 10px 25px #6558e855;z-index:2}
+.modal{position:fixed;inset:0;background:#17152e75;display:none;align-items:flex-end;justify-content:center;padding:10px;z-index:5}.modal.show{display:flex}.sheet{width:100%;max-width:620px;max-height:94vh;overflow:auto;background:white;border-radius:24px;padding:20px 17px calc(18px + env(safe-area-inset-bottom))}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheethead h3{margin:0;font-size:20px}.close{border:0;background:#f1f1f8;border-radius:11px;width:35px;height:35px;font-size:20px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}.field{width:100%;border:1px solid var(--line);background:#fbfbfe;border-radius:12px;padding:12px;color:var(--text);outline:none;min-height:44px}.field:focus{border-color:var(--primary)}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.optionbox{display:flex;flex-wrap:wrap;gap:8px}.opt{display:flex;align-items:center;gap:7px;background:#f7f6ff;border:1px solid #e5e2ff;border-radius:11px;padding:9px 11px;font-size:12px;color:var(--text)}.opt input{accent-color:var(--primary)}.save{width:100%;border:0;border-radius:13px;padding:14px;background:var(--primary);color:white;font-weight:750;margin-top:18px}.hint{font-size:12px;line-height:1.7;color:#66627f;background:#f3f1ff;padding:10px 12px;border-radius:12px;margin-top:12px}.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;background:#25233d;color:white;padding:12px 15px;border-radius:12px;z-index:10;transition:.2s;max-width:90%;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.8;margin:25px 0 85px}
+@media(min-width:620px){.quickcats{grid-template-columns:repeat(3,minmax(0,1fr))}.modal{align-items:center}.sheet{border-radius:24px}.app{padding-top:12px}}
+[hidden]{display:none!important}.home-actions{display:flex;gap:8px;margin:16px 0}.primarynav{width:100%;border:0;border-radius:14px;padding:14px;background:var(--primary);color:white;font-weight:750}
+
+/* Professional visual refresh */
+:root{--bg:#f4f7fb;--card:#fff;--text:#17243a;--muted:#718096;--primary:#176b67;--line:#e4ebf1;--green:#168765;--red:#c43d58;--shadow:0 14px 36px rgba(25,49,75,.07)}
+body{background:radial-gradient(ellipse at 90% 0%,rgba(23,107,103,.08),transparent 34%),var(--bg);color:var(--text);letter-spacing:0}
+.app{max-width:1040px;padding-left:22px;padding-right:22px}
+header{padding:27px 2px 22px;border-bottom:1px solid rgba(221,231,239,.8);margin-bottom:22px}
+.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#125b59,#2d9b8e);box-shadow:0 9px 20px rgba(23,107,103,.22);font-size:27px}
+.brand h1{font-size:27px;font-weight:850;letter-spacing:-.5px}.brand p{font-size:13px;color:#718096}
+.iconbtn{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(25,49,75,.04);transition:.2s}
+.iconbtn:hover,.catbtn:hover,.tab:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;padding:30px 32px;border-radius:26px;background:linear-gradient(115deg,#124e50 0%,#176b67 54%,#318f83 100%);box-shadow:0 18px 40px rgba(18,78,80,.18)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.12);border-radius:50%;left:-75px;top:-125px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.hero small{font-size:13px;letter-spacing:.2px}.hero h2{font-size:30px;font-weight:800;margin:10px 0 8px}.hero p{font-size:15px;max-width:520px}
+.stats{gap:14px;margin:16px 0 27px}.status-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.status-cards .stat{width:100%;font:inherit;color:var(--text);cursor:pointer;border:1px solid #e7edf2}.status-cards .stat:active{transform:scale(.98)}.stat{border:1px solid #e7edf2;border-radius:19px;padding:17px 10px;box-shadow:0 7px 20px rgba(25,49,75,.035);transition:.2s}.stat strong{font-size:26px;color:#176b67}.stat span{font-size:12px;font-weight:600}
+.sectionhead{margin:28px 2px 15px}.sectionhead h3{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.quickcats{gap:13px}.catbtn{border-radius:19px;padding:17px 15px;min-height:91px;box-shadow:0 7px 20px rgba(25,49,75,.035);transition:.2s}.caticon{width:48px;height:48px;border-radius:16px;background:#eaf5f3;color:#176b67}.catbtn strong{font-size:15px;font-weight:750}.catbtn small{font-size:12px}
+.tabs{gap:9px;padding:4px 2px 9px}.tab{border-radius:13px;padding:10px 16px;font-weight:650;transition:.2s}.tab.active{background:#e6f3f1;color:#176b67;border-color:#c6e3df}
+.list{gap:12px}.task{border:1px solid #e6edf2;border-radius:19px;padding:16px;box-shadow:0 6px 18px rgba(25,49,75,.035);transition:.2s}.task:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.check{border-radius:9px;border-color:#cbd7df}.task.done .check{background:#168765}.tasktitle{font-size:16px;font-weight:800}.taskdesc{font-size:13px;color:#718096}.pill{background:#f0f4f7;color:#5c6e7e;border-radius:9px;padding:5px 9px}.pill.today{background:#fff3df;color:#94620a}.pill.late{background:#ffedf0;color:#c43d58}
+.empty{border:1px dashed #cbd9e2;border-radius:20px;padding:34px 18px;background:rgba(255,255,255,.8)}
+.fab{bottom:calc(24px + env(safe-area-inset-bottom));border-radius:18px;padding:15px 25px;background:linear-gradient(120deg,#145d5b,#23877c);box-shadow:0 12px 28px rgba(23,107,103,.28);font-size:15px;transition:.2s}.fab:hover{transform:translateX(-50%) translateY(-2px)}
+.modal{background:rgba(11,27,40,.58);backdrop-filter:blur(5px)}.sheet{border:1px solid rgba(255,255,255,.7);border-radius:26px;padding:23px 21px calc(20px + env(safe-area-inset-bottom));box-shadow:0 25px 70px rgba(7,24,39,.2)}.sheethead h3{font-weight:850}.close{border-radius:12px;color:#516274}.field{border-color:#dfe8ee;background:#f8fafc;border-radius:13px;padding:13px}.field:focus{border-color:#4b9b91;box-shadow:0 0 0 3px rgba(23,107,103,.1)}label{font-weight:650;color:#586b7c}.opt{background:#f0f7f6;border-color:#d8ebe8;border-radius:12px}.opt input{accent-color:#176b67}.save,.primarynav{background:linear-gradient(110deg,#145d5b,#23877c);border-radius:14px;box-shadow:0 7px 16px rgba(23,107,103,.15)}.hint{background:#edf6f4;color:#456b68;border-radius:13px}.footer{color:#8291a0;font-size:12px;margin-top:30px}
+@media(min-width:760px){.stats{gap:16px}.stat{text-align:right;padding:19px 22px}.stat strong{font-size:28px}.quickcats{grid-template-columns:repeat(3,minmax(0,1fr))}.task{padding:18px}.hero{padding:34px 38px}}
+@media(max-width:480px){.app{padding-left:14px;padding-right:14px}header{padding-top:19px}.brand h1{font-size:23px}.hero{padding:24px 21px}.hero h2{font-size:26px}.stats{gap:8px}.stat{padding:13px 4px}.stat strong{font-size:23px}.stat span{font-size:10px}.task{padding:12px}.tasktitle{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">◷</div><div><h1>أبونا دميان</h1><p>مواعيدك المهمة في مكان واحد</p></div></div>
+ <div class="head-actions"><button class="iconbtn" id="notifyBtn" title="تفعيل الإشعارات">♧</button></div>
+</header>
+<section class="hero"><small id="todayLabel">مواعيد اليوم</small><h2>أهلاً أبونا دميان 👋</h2><p id="heroText">كل مهام يومك هتظهر هنا، علشان تتابعها بسهولة.</p></section>
+<div class="stats status-cards">
+<button class="stat" data-status="today"><strong id="todayCount">0</strong><span>مطلوب اليوم</span></button>
+<button class="stat" data-status="upcoming"><strong id="upcomingCount">0</strong><span>مواعيد قادمة</span></button>
+<button class="stat" data-status="done"><strong id="doneCount">0</strong><span>تم إنجازه</span></button>
+<button class="stat" data-status="pending"><strong id="pendingCount">0</strong><span>لم يتم إنجازه</span></button>
+</div>
+<div class="sectionhead"><h3>إضافة موعد حسب القسم</h3><span class="muted">اختار القسم</span></div>
+<div class="quickcats" id="homeCategories">
+<button class="catbtn" data-cat="patients"><span class="caticon">🏥</span><span><strong>زيارة مرضى</strong><small>إضافة موعد زيارة</small></span></button>
+<button class="catbtn" data-cat="private"><span class="caticon">🤝</span><span><strong>زيارات خاصة</strong><small>إضافة زيارة خاصة</small></span></button>
+<button class="catbtn" data-cat="weddings"><span class="caticon">💍</span><span><strong>أكاليل</strong><small>إضافة موعد إكليل</small></span></button>
+<button class="catbtn" data-cat="engagements"><span class="caticon">💐</span><span><strong>خطوبات</strong><small>إضافة موعد خطوبة</small></span></button>
+<button class="catbtn" data-cat="special"><span class="caticon">📌</span><span><strong>مواعيد خاصة</strong><small>إضافة موعد خاص</small></span></button>
+<button class="catbtn" data-cat="tash"><span class="caticon">🕯️</span><span><strong>صلاة الطشت</strong><small>إضافة موعد صلاة الطشت</small></span></button>
+<button class="catbtn" data-cat="houseBlessing"><span class="caticon">🏠</span><span><strong>تبريك منازل</strong><small>إضافة موعد تبريك منزل</small></span></button>
+<button class="catbtn" type="button" id="massTimesBtn"><span class="caticon">⛪</span><span><strong>مواعيد القداسات</strong><small>عرض صورة مواعيد القداسات</small></span></button>
+<button class="catbtn" type="button" id="notesBtn"><span class="caticon">📝</span><span><strong>ملاحظات</strong><small>تسجيل ملاحظات بدون مواعيد أو تنبيهات</small></span></button>
+</div>
+<div class="sectionhead"><h3>مواعيد اليوم فقط</h3><span class="muted" id="todayListCount"></span></div>
+<div class="list" id="todayList" style="margin-top:12px"></div>
+
+<section id="managePage" hidden><button class="tab" id="backHome">← الرجوع لمواعيد اليوم</button>
+<div class="sectionhead"><h3 id="listHeading">كل مهامك</h3><span class="muted" id="listCount"></span></div>
+<div class="tabs" id="tabs"><button class="tab active" data-filter="today">مطلوب اليوم</button><button class="tab" data-filter="upcoming">مواعيد قادمة</button><button class="tab" data-filter="done">تم إنجازه</button><button class="tab" data-filter="pending">لم يتم إنجازه</button><button class="tab" data-filter="late">المتأخرة</button><button class="tab" data-filter="all">الكل</button></div>
+<div class="list" id="taskList" style="margin-top:12px"></div>
+</section>
+<div class="footer">المواعيد محفوظة على جهازك ومتزامنة مع السحابة عند اكتمال الإعداد.<br>ملخص يومي الساعة 8 صباحًا، وتنبيهات المهام حسب اختياراتك حتى لو التطبيق مغلق.</div>
+</div>
+
+
+<div class="modal" id="modal"><form class="sheet" id="taskForm">
+<div class="sheethead"><h3 id="formTitle">إضافة موعد</h3><button class="close" type="button" id="closeBtn">×</button></div>
+<label for="category">القسم</label><select class="field" id="category" required>
+<option value="patients">زيارة مرضى</option><option value="private">زيارات خاصة</option><option value="weddings">أكاليل</option><option value="engagements">خطوبات</option><option value="special">مواعيد خاصة</option><option value="tash">صلاة الطشت</option><option value="houseBlessing">تبريك منازل</option>
+</select>
+<div id="dynamicFields"></div>
+<div class="row"><div><label for="date">التاريخ</label><input class="field" id="date" type="date" required></div><div><label for="time">الساعة</label><input class="field" id="time" type="time" required></div></div>
+<div class="row"><div><label for="lead">التنبيه قبل الموعد</label><select class="field" id="lead"><option value="0">في نفس الموعد</option><option value="5">قبلها بـ 5 دقائق</option><option value="10">قبلها بـ 10 دقائق</option><option value="30" selected>قبلها بـ 30 دقيقة</option><option value="60">قبلها بساعة</option><option value="1440">قبلها بيوم</option></select></div><div><label for="repeat">تكرار الموعد</label><select class="field" id="repeat"><option value="none">بدون تكرار</option><option value="daily">يومي</option><option value="weekly">أسبوعي</option><option value="monthly">شهري</option></select></div></div>
+<div><label for="alertRepeat">تكرار التنبيه لحد موعد المهمة</label><select class="field" id="alertRepeat"><option value="0">مرة واحدة فقط</option><option value="30">كل نصف ساعة</option><option value="60">كل ساعة</option><option value="120">كل ساعتين</option><option value="360">كل 6 ساعات</option><option value="720">كل 12 ساعة</option><option value="1440">كل يوم</option></select></div>
+<div class="row"><div><label for="messageType">نوع رسالة التنبيه</label><select class="field" id="messageType"><option value="short">رسالة مختصرة</option><option value="long">رسالة طويلة (تفاصيل الموعد)</option><option value="custom">رسالة مخصصة</option></select></div><div><label for="messageTitle">عنوان الرسالة</label><input class="field" id="messageTitle" maxlength="90" placeholder="تذكير بموعدك"></div></div>
+<div id="customMessageFields" hidden><label for="messageBody">نص الرسالة المخصصة</label><textarea class="field" id="messageBody" rows="3" maxlength="500" placeholder="اكتب نص التنبيه اللي تحبه"></textarea></div>
+<div class="hint" style="margin-top:9px">تقدر تختار رسالة مختصرة أو طويلة أو تكتب رسالتك بنفسك. صوت الإشعار نفسه بيتحكم فيه iPhone وإعدادات النظام، ومش متاح للموقع يفرض نغمة مخصصة.</div>
+<label class="opt" style="margin-top:13px"><input type="checkbox" id="notify" checked> فعّل التنبيه لهذا الموعد</label>
+<div class="hint">هيوصلك ملخص بكل مواعيد اليوم يوميًا الساعة 8 صباحًا، وبعدها تنبيه كل مهمة في الوقت اللي اخترته. ويمكنك تكرار تنبيه المهمة لحد موعدها.</div>
+<button class="save" type="submit">حفظ الموعد</button>
+</form></div>
+<div class="modal" id="massTimesModal" style="z-index:8"><div class="sheet"><div class="sheethead"><h3>مواعيد القداسات</h3><button class="close" type="button" id="closeMassTimes">×</button></div><div id="massTimesContent" style="text-align:center"><div class="empty"><strong>لم تتم إضافة صورة بعد</strong>اضغط على «إضافة صورة» لاختيار صورة مواعيد القداسات من جهازك.</div></div><input id="massTimesFile" type="file" accept="image/*" hidden><button class="save" type="button" id="uploadMassTimes">＋ إضافة صورة / تغيير الصورة</button><button class="tab" type="button" id="removeMassTimes" style="width:100%;margin-top:9px;color:#c43d58;display:none">حذف الصورة</button></div></div>
+<div class="modal" id="notesModal" style="z-index:9"><div class="sheet"><div class="sheethead"><h3>ملاحظات</h3><button class="close" type="button" id="closeNotes">×</button></div><label for="noteTitle">عنوان الملاحظة</label><input class="field" id="noteTitle" maxlength="120" placeholder="عنوان مختصر"><label for="noteText">الملاحظة</label><textarea class="field" id="noteText" rows="5" maxlength="3000" placeholder="اكتب ملاحظتك هنا..."></textarea><button class="save" type="button" id="saveNote">حفظ الملاحظة</button><div class="sectionhead"><h3>الملاحظات المسجلة</h3><span class="muted" id="notesCount"></span></div><div class="list" id="notesList"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='abouna_damian_tasks_v1', MORNING_KEY='abouna_damian_morning_v1';
+const API_BASE='https://https://abouna-damian-api.hanan113066.workers.dev';
+const VAPID_PUBLIC_KEY='BA-iihdPW5SSUkwrkynYwE_E_TcQLZGC4xzpsgxr4mGO5gzIT7hSDZz4jrGaqRDuxqltw5U0Yi_eMHNxuOlhcvw';
+const apiReady=()=>!API_BASE.includes('YOUR-SUBDOMAIN') && !VAPID_PUBLIC_KEY.includes('PUT_YOUR');
+async function api(path, options={}){const r=await fetch(API_BASE+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data;try{data=await r.json()}catch{data={}}if(!r.ok)throw new Error(data.error||('API '+r.status));if(data.ok===false)throw new Error(data.error||'Cloud request failed');return data;}
+async function checkDatabaseConnection(){if(API_BASE.includes('YOUR-SUBDOMAIN')){toast('رابط قاعدة البيانات غير مضبوط');return;}try{const health=await api('/api/health');if(health.database!=='connected')throw new Error('قاعدة البيانات غير متصلة');console.info('Zakerni database:',health.database);return true;}catch(e){console.error('Database connection check failed:',e);toast('تعذر الاتصال بقاعدة البيانات؛ المواعيد المحلية محفوظة');return false;}}
+function toBase64Url(s){const pad='='.repeat((4-s.length%4)%4);const raw=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(raw,c=>c.charCodeAt(0));}
+async function syncCloud(){if(API_BASE.includes('YOUR-SUBDOMAIN'))return;try{const local=[...tasks];const result=await api('/api/appointments');const remote=result.appointments||[];const deleted=new Set((result.deletedIds||[]).map(String));const ids=new Set(remote.map(t=>String(t.id)));const missing=local.filter(t=>!ids.has(String(t.id))&&!deleted.has(String(t.id)));for(const t of missing)await api('/api/appointments',{method:'POST',body:JSON.stringify(t)});tasks=[...remote,...missing.filter(t=>!deleted.has(String(t.id)))];localStorage.setItem(KEY,JSON.stringify(tasks));render();renderToday();}catch(e){console.warn('Cloud sync unavailable',e);toast('تعذر الاتصال بالسحابة؛ البيانات المحلية ما زالت محفوظة');}}
+async function saveCloudTask(task){if(API_BASE.includes('YOUR-SUBDOMAIN'))return;try{await api('/api/appointments',{method:'POST',body:JSON.stringify(task)});}catch(e){console.error(e);toast('اتحفظ محليًا، لكن المزامنة السحابية فشلت');}}
+async function removeCloudTask(id){if(API_BASE.includes('YOUR-SUBDOMAIN'))return true;try{const result=await api('/api/appointments/'+encodeURIComponent(id),{method:'DELETE'});return !!result.deleted;}catch(e){console.error(e);toast('تعذر تأكيد الحذف من السحابة؛ حاول مرة أخرى عند اتصال الإنترنت');return false;}}
+const categories={
+ patients:{label:'زيارة مرضى',icon:'🏥'},
+ private:{label:'زيارات خاصة',icon:'🤝'},
+ weddings:{label:'أكاليل',icon:'💍'},
+ engagements:{label:'خطوبات',icon:'💐'},
+ special:{label:'مواعيد خاصة',icon:'📌'},
+ tash:{label:'صلاة الطشت',icon:'🕯️'},
+ houseBlessing:{label:'تبريك منازل',icon:'🏠'}
+};
+let tasks=load(), filter='today', categoryView='all', editing=null, notified=new Set();
+const MASS_IMAGE_KEY='zakerni_mass_times_image_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(tasks));tasks.forEach(saveCloudTask)}
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+function today(){let d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function asDate(t){return new Date(`${t.date}T${t.time||'23:59'}:00`)}
+function fmtDate(s){return new Date(`${s}T12:00:00`).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function taskName(t){let base=t.name||t.title||categories[t.category]?.label||'موعد';return t.category==='private'&&t.visitTypes?.length?`${base} — ${t.visitTypes.join('، ')}`:base}
+function taskPlace(t){if(t.category==='patients')return t.place==='home'?'البيت':'المستشفى';return t.place||''}
+function taskDesc(t){let bits=[];let p=taskPlace(t);if(p)bits.push('المكان: '+p);if(t.category==='private'&&t.visitTypes?.length)bits.push('النوع: '+t.visitTypes.join('، '));if(t.notes)bits.push(t.notes);return bits.join(' • ')}
+function sorted(a){return [...a].sort((x,y)=>asDate(x)-asDate(y))}
+function render(){
+ let now=new Date(), td=today(), active=tasks.filter(t=>t.category!=='notes'&&!t.done);
+ let todays=active.filter(t=>t.date===td);
+ $('todayLabel').textContent=fmtDate(td);
+ $('todayCount').textContent=todays.length;
+ $('upcomingCount').textContent=active.filter(t=>asDate(t)>now).length;
+ $('doneCount').textContent=tasks.filter(t=>t.done).length;
+ $('pendingCount').textContent=active.length;
+ $('heroText').textContent=todays.length?`عندك ${todays.length} ${todays.length===1?'موعد مطلوب':'مواعيد مطلوبة'} النهارده. راجع القائمة تحت.`:'مفيش مواعيد مسجلة لليوم. تقدر تضيف موعد من الأقسام فوق.';
+ let arr=sorted(tasks.filter(t=>t.category!=='notes')).filter(t=>{
+   if(categoryView!=='all'&&t.category!==categoryView)return false;
+   if(filter==='today')return t.date===td&&!t.done;
+   if(filter==='upcoming')return !t.done&&asDate(t)>now;
+   if(filter==='done')return t.done;
+   if(filter==='pending')return !t.done;
+   if(filter==='late')return !t.done&&asDate(t)<now;
+   return true;
+ });
+ $('listHeading').textContent=categoryView==='all'?'مهامك':categories[categoryView].label;
+ $('listCount').textContent=`${arr.length} موعد`;
+ let list=$('taskList');
+ if(!arr.length){list.innerHTML='<div class="empty"><strong>مفيش مواعيد هنا</strong>اضغط على أحد الأقسام فوق لإضافة موعد جديد.</div>';return}
+ list.innerHTML=arr.map(t=>{
+  let past=!t.done&&asDate(t)<now, todayFlag=t.date===td;
+  let meta=[`${categories[t.category]?.icon||'◷'} ${categories[t.category]?.label||'موعد'}`,`📅 ${fmtDate(t.date)}`,`⏰ ${escapeHtml(t.time||'بدون ساعة')}`];
+  if(past)meta.push('فات موعده');else if(todayFlag&&!t.done)meta.push('اليوم');
+  return `<article class="task ${t.done?'done':''}"><button class="check" data-act="toggle" data-id="${t.id}" aria-label="مكتمل">${t.done?'✓':''}</button><div class="taskbody"><div class="tasktitle">${escapeHtml(taskName(t))}</div>${taskDesc(t)?`<div class="taskdesc">${escapeHtml(taskDesc(t))}</div>`:''}<div class="meta">${meta.map(m=>`<span class="pill ${m==='اليوم'?'today':m==='فات موعده'?'late':''}">${m}</span>`).join('')}</div></div><div class="actions"><button class="mini" data-act="edit" data-id="${t.id}" aria-label="تعديل">✎</button><button class="mini" data-act="delete" data-id="${t.id}" aria-label="حذف">⌫</button></div></article>`;
+ }).join('');
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function renderFields(cat, task={}){
+ let el=$('dynamicFields');
+ let nameLabel=cat==='patients'?'اسم المريض':cat==='private'?'الاسم':cat==='weddings'?'اسم العروسين':cat==='engagements'?'اسم المخطوبين':cat==='tash'?'اسم صاحب صلاة الطشت':cat==='houseBlessing'?'اسم صاحب المنزل':'اسم الموعد (اختياري)';
+ let html='';
+ if(cat!=='special')html+=`<label for="name">${nameLabel}</label><input class="field" id="name" maxlength="120" ${cat==='special'?'':'required'} placeholder="${nameLabel}">`;
+ if(cat==='patients')html+=`<label for="place">مكان الزيارة</label><select class="field" id="place" required><option value="home">البيت</option><option value="hospital">مستشفى</option></select>`;
+ if(cat==='private')html+=`<label>نوع الزيارة (اختياري، ممكن تختار أكتر من بند)</label><div class="optionbox"><label class="opt"><input type="checkbox" name="visitType" value="تبريك منازل"> تبريك منازل</label><label class="opt"><input type="checkbox" name="visitType" value="صلاة طشت"> صلاة طشت</label><label class="opt"><input type="checkbox" name="visitType" value="افتقاد شخصي"> افتقاد شخصي</label></div><label for="place">المكان (اختياري)</label><input class="field" id="place" placeholder="اكتب المكان">`;
+ if(cat==='weddings'||cat==='engagements'||cat==='special'||cat==='tash'||cat==='houseBlessing')html+=`<label for="place">المكان</label><input class="field" id="place" ${cat==='special'?'':'required'} placeholder="اكتب المكان">`;
+ if(cat==='patients'||cat==='private')html+=`<label for="notes">ملاحظات (اختياري)</label><input class="field" id="notes" maxlength="250" placeholder="تفاصيل إضافية">`;
+ el.innerHTML=html;
+ if($('name'))$('name').value=task.name||'';
+ if($('place'))$('place').value=task.place|| (cat==='patients'?'home':'');
+ if($('notes'))$('notes').value=task.notes||'';
+ if(task.visitTypes)document.querySelectorAll('input[name="visitType"]').forEach(x=>x.checked=task.visitTypes.includes(x.value));
+}
+function openForm(cat='patients',task=null){
+ editing=task?.id||null;$('taskForm').reset();
+ $('formTitle').textContent=task?'تعديل الموعد':'إضافة موعد';
+ $('category').value=task?.category||cat;
+ renderFields($('category').value,task||{});
+ $('date').value=task?.date||today();
+ let now=new Date();$('time').value=task?.time||`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+ $('lead').value=String(task?.lead??30);$('repeat').value=task?.repeat||'none';$('alertRepeat').value=String(task?.alertRepeatMinutes??0);$('notify').checked=task?.notify!==false;$('messageType').value=task?.messageType||'short';$('messageTitle').value=task?.messageTitle||'';$('messageBody').value=task?.messageBody||'';$('customMessageFields').hidden=$('messageType').value!=='custom';
+ $('modal').classList.add('show');
+}
+function closeForm(){$('modal').classList.remove('show');editing=null}
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{let c=b.dataset.cat;if(c==='all'){categoryView='all';filter='all';syncTabs();render()}else openForm(c)});
+$('addBtn')?.addEventListener('click',()=>openForm(categoryView!=='all'?categoryView:'patients'));
+$('closeBtn').onclick=closeForm;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeForm()});
+$('category').onchange=()=>renderFields($('category').value,{});$('messageType').onchange=()=>$('customMessageFields').hidden=$('messageType').value!=='custom';
+function syncTabs(){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter))}
+document.querySelectorAll('[data-status]').forEach(card=>card.addEventListener('click',()=>{filter=card.dataset.status;categoryView='all';showManage();syncTabs();render();}));
+$('tabs').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;categoryView='all';syncTabs();render()};
+$('taskForm').onsubmit=e=>{
+ e.preventDefault();let cat=$('category').value;
+ let name=$('name')?.value.trim()||'';
+ let place=$('place')?.value.trim()||'';
+ if(cat==='patients'&&!name){toast('اكتب اسم المريض');return}
+ if(cat==='private'&&!name){toast('اكتب الاسم');return}
+ if((cat==='weddings'||cat==='engagements'||cat==='tash'||cat==='houseBlessing')&&!name){toast('اكتب الاسم');return}
+ if(cat==='special'&&!place){toast('اكتب المكان');return}
+ let visitTypes=[...document.querySelectorAll('input[name="visitType"]:checked')].map(x=>x.value);
+ let data={id:editing||crypto.randomUUID(),category:cat,name,place,notes:$('notes')?.value.trim()||'',visitTypes,date:$('date').value,time:$('time').value,lead:Number($('lead').value),repeat:$('repeat').value,alertRepeatMinutes:Number($('alertRepeat').value),messageType:$('messageType').value,messageTitle:$('messageTitle').value.trim(),messageBody:$('messageBody').value.trim(),notify:$('notify').checked,done:false,created:Date.now()};
+ if(editing){let old=tasks.find(t=>t.id===editing);data.done=old?.done||false;tasks=tasks.map(t=>t.id===editing?data:t)}else tasks.push(data);
+ persist();closeForm();categoryView='all';filter='today';syncTabs();render();toast('اتحفظ الموعد بنجاح ✓');checkNotifications();
+};
+$('taskList').onclick=e=>{let b=e.target.closest('[data-act]');if(!b)return;let t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;
+ if(b.dataset.act==='toggle'){t.done=!t.done;persist();render()}
+ if(b.dataset.act==='edit')openForm(t.category,t);
+ if(b.dataset.act==='delete'&&confirm('متأكد إنك عايز تحذف الموعد؟')){(async()=>{if(await removeCloudTask(t.id)){tasks=tasks.filter(x=>String(x.id)!==String(t.id));localStorage.setItem(KEY,JSON.stringify(tasks));render();toast('تم حذف الموعد نهائيًا من كل الأجهزة');}})()}
+};
+function openMassTimes(){
+ const saved=localStorage.getItem(MASS_IMAGE_KEY), box=$('massTimesContent');
+ if(saved){box.innerHTML=`<img src="${saved}" alt="صورة مواعيد القداسات" style="display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:14px;background:#f4f7fb">`;$('removeMassTimes').style.display='block';}
+ else{box.innerHTML='<div class="empty"><strong>لم تتم إضافة صورة بعد</strong>اضغط على «إضافة صورة» لاختيار صورة مواعيد القداسات من جهازك.</div>';$('removeMassTimes').style.display='none';}
+ $('massTimesModal').classList.add('show');
+}
+$('massTimesBtn').addEventListener('click',openMassTimes);
+$('closeMassTimes').addEventListener('click',()=>$('massTimesModal').classList.remove('show'));
+$('massTimesModal').addEventListener('click',e=>{if(e.target===$('massTimesModal'))$('massTimesModal').classList.remove('show')});
+$('uploadMassTimes').addEventListener('click',()=>$('massTimesFile').click());
+$('massTimesFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('اختار ملف صورة من فضلك');return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,1800/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/jpeg',.82);try{localStorage.setItem(MASS_IMAGE_KEY,data);openMassTimes();toast('تم حفظ صورة مواعيد القداسات على الجهاز ✓');}catch(err){toast('الصورة كبيرة جدًا؛ اختار صورة أصغر');}};img.onerror=()=>toast('تعذر قراءة الصورة');img.src=reader.result;};reader.readAsDataURL(file);e.target.value='';});
+$('removeMassTimes').addEventListener('click',()=>{if(confirm('حذف صورة مواعيد القداسات؟')){localStorage.removeItem(MASS_IMAGE_KEY);openMassTimes();toast('تم حذف الصورة');}});
+
+$('notifyBtn').onclick=async()=>{
+ if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)){toast('المتصفح لا يدعم إشعارات Push؛ افتح الموقع من Safari أو Chrome حديث');return}
+ if(API_BASE.includes('YOUR-SUBDOMAIN') || VAPID_PUBLIC_KEY.includes('PUT_YOUR')){toast('لازم نكمل إعداد رابط Cloudflare ومفتاح الإشعارات أولًا');return}
+ try{
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted'){toast('اسمح بالإشعارات من إعدادات المتصفح');return;}
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:toBase64Url(VAPID_PUBLIC_KEY)});
+  await api('/api/push/subscribe',{method:'POST',body:JSON.stringify({subscription:sub.toJSON()})});
+  await api('/api/push/test',{method:'POST',body:'{}'});
+  toast('تم تفعيل الإشعارات! راجع إشعار التجربة ✓');
+ }catch(e){console.error(e);toast('فشل تفعيل الإشعارات: '+(e.message||'تحقق من الإعدادات'));}
+};
+function sendNotice(title,body,tag){if(!('Notification'in window)||Notification.permission!=='granted')return;try{new Notification(title,{body,icon:'icon-192.png',tag})}catch{}}
+function checkNotifications(){
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+ let now=new Date(); // ملخص اليوم يُرسل من Cloudflare Worker الساعة 8 صباحًا حتى لو التطبيق مغلق.
+ tasks.forEach(t=>{
+  if(t.category==='notes'||t.done||!t.notify)return;
+  let due=asDate(t).getTime()-t.lead*60000, key=`${t.id}-${t.date}-${t.time}-${t.lead}`;
+  if(due<=now.getTime()&&asDate(t).getTime()>now.getTime()-60000&&!notified.has(key)){
+   sendNotice('أبونا دميان: '+taskName(t),`${t.time} — ${taskDesc(t)||'ميعادك وصل'}`,'task-'+key);notified.add(key);
+  }
+ });
+}
+
+function renderToday(){
+ const td=today(), now=new Date(); const arr=sorted(tasks.filter(t=>t.category!=='notes'&&t.date===td));
+ $('todayListCount').textContent=arr.length+' موعد';
+ const list=$('todayList');
+ if(!arr.length){list.innerHTML='<div class="empty"><strong>مفيش مواعيد مسجلة لليوم 🎉</strong>افتح الأقسام لإضافة موعد جديد.</div>';return;}
+ list.innerHTML=arr.map(t=>{let meta=[`${categories[t.category]?.icon||'◷'} ${categories[t.category]?.label||'موعد'}`,`⏰ ${escapeHtml(t.time||'بدون ساعة')}`];if(t.done)meta.push('تم');return `<article class="task ${t.done?'done':''}"><button class="check" data-home-act="toggle" data-id="${t.id}">${t.done?'✓':''}</button><div class="taskbody"><div class="tasktitle">${escapeHtml(taskName(t))}</div>${taskDesc(t)?`<div class="taskdesc">${escapeHtml(taskDesc(t))}</div>`:''}<div class="meta">${meta.map(m=>`<span class="pill">${m}</span>`).join('')}</div></div><div class="actions"><button class="mini" data-home-act="edit" data-id="${t.id}" aria-label="تعديل">✎</button><button class="mini" data-home-act="delete" data-id="${t.id}" aria-label="حذف الموعد">⌫</button></div></article>`}).join('');
+}
+function showManage(){ $('managePage').hidden=false; document.querySelector('.hero').hidden=true;document.querySelector('.stats').hidden=true;document.querySelector('#homeCategories').hidden=true;document.querySelectorAll('.app > .sectionhead,.app > .list,.app > .footer').forEach(el=>{if(el!==$('managePage').querySelector('.sectionhead'))el.hidden=true});render();}
+function showHome(){ $('managePage').hidden=true;document.querySelector('.hero').hidden=false;document.querySelector('.stats').hidden=false;document.querySelector('#homeCategories').hidden=false;document.querySelectorAll('.app > .sectionhead,.app > .list,.app > .footer').forEach(el=>el.hidden=false);render();renderToday();}
+$('backHome').onclick=showHome;
+$('todayList').onclick=e=>{let b=e.target.closest('[data-home-act]');if(!b)return;let t=tasks.find(x=>x.id===b.dataset.id);if(!t)return;if(b.dataset.homeAct==='toggle'){t.done=!t.done;persist();render();renderToday()}else if(b.dataset.homeAct==='delete'){if(confirm(`حذف الموعد ${taskName(t)}؟
+سيتم حذفه سواء كان مكتملًا أو لا.`)){(async()=>{if(await removeCloudTask(t.id)){tasks=tasks.filter(x=>String(x.id)!==String(t.id));localStorage.setItem(KEY,JSON.stringify(tasks));render();renderToday();toast('تم حذف الموعد نهائيًا من كل الأجهزة');}})()}}else{showManage();openForm(t.category,t)}};
+const originalRender=render;render=function(){originalRender();if($('todayList'))renderToday();};
+
+let editingNote=null;
+function renderNotes(){const notes=tasks.filter(t=>t.category==='notes').sort((a,b)=>(b.created||0)-(a.created||0));$('notesCount').textContent=notes.length+' ملاحظة';$('notesList').innerHTML=notes.length?notes.map(n=>`<article class="task"><div class="taskbody"><div class="tasktitle">${escapeHtml(n.name||'ملاحظة')}</div><div class="taskdesc" style="white-space:pre-wrap">${escapeHtml(n.notes||'')}</div></div><div class="actions"><button class="mini" data-note-edit="${n.id}" aria-label="تعديل">✎</button><button class="mini" data-note-delete="${n.id}" aria-label="حذف">⌫</button></div></article>`).join(''):'<div class="empty">لا توجد ملاحظات مسجلة حتى الآن.</div>';}
+function openNotes(){editingNote=null;$('noteTitle').value='';$('noteText').value='';renderNotes();$('notesModal').classList.add('show');}
+$('notesBtn').addEventListener('click',openNotes);$('closeNotes').onclick=()=>$('notesModal').classList.remove('show');$('notesModal').addEventListener('click',e=>{if(e.target===$('notesModal'))$('notesModal').classList.remove('show')});
+$('saveNote').onclick=()=>{const name=$('noteTitle').value.trim(),notes=$('noteText').value.trim();if(!name&&!notes){toast('اكتب عنوان الملاحظة أو محتواها');return;}const old=editingNote?tasks.find(t=>t.id===editingNote):null;const note={id:editingNote||crypto.randomUUID(),category:'notes',name:name||'ملاحظة',notes,date:today(),time:'00:00',lead:0,repeat:'none',alertRepeatMinutes:0,notify:false,done:false,created:old?.created||Date.now()};if(editingNote)tasks=tasks.map(t=>t.id===editingNote?note:t);else tasks.push(note);persist();editingNote=null;$('noteTitle').value='';$('noteText').value='';renderNotes();toast('تم حفظ الملاحظة ✓');};
+$('notesList').onclick=async e=>{const edit=e.target.closest('[data-note-edit]'),del=e.target.closest('[data-note-delete]');if(edit){const n=tasks.find(t=>t.id===edit.dataset.noteEdit);if(!n)return;editingNote=n.id;$('noteTitle').value=n.name||'';$('noteText').value=n.notes||'';$('noteTitle').focus();}else if(del){const id=del.dataset.noteDelete;if(!confirm('حذف الملاحظة؟'))return;if(await removeCloudTask(id)){tasks=tasks.filter(t=>String(t.id)!==String(id));localStorage.setItem(KEY,JSON.stringify(tasks));renderNotes();toast('تم حذف الملاحظة');}}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();renderToday();showHome();checkNotifications();checkDatabaseConnection();syncCloud();setInterval(()=>{checkNotifications();render();renderToday()},15000);
+</script>
+</body></html>
